@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VR Solar System Explorer</title>
+  <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="ui-overlay">
+    <div id="header">
+      <h1 id="title">🌌 SOLAR SYSTEM EXPLORER</h1>
+      <p id="subtitle">Interactive Virtual Reality Experience</p>
+    </div>
+
+    <div id="controls">
+      <div class="control-item">
+        <span class="key">W A S D</span>
+        <span>Move Camera</span>
+      </div>
+      <div class="control-item">
+        <span class="key">Mouse</span>
+        <span>Look Around</span>
+      </div>
+      <div class="control-item">
+        <span class="key">Click</span>
+        <span>Select Planet</span>
+      </div>
+    </div>
+
+    <div id="info-panel">
+      <h2 id="planet-name">Select a Planet</h2>
+      <div id="planet-info">
+        <div class="info-item">
+          <span class="info-label">Diameter:</span>
+          <span id="diameter">-</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Distance:</span>
+          <span id="distance">-</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Day Length:</span>
+          <span id="day">-</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Year Length:</span>
+          <span id="year">-</span>
+        </div>
+      </div>
+      <div class="planet-buttons">
+        <button class="planet-btn" onclick="focusPlanet('sun')">☉ Sun</button>
+        <button class="planet-btn" onclick="focusPlanet('mercury')">☿ Mercury</button>
+        <button class="planet-btn" onclick="focusPlanet('venus')">♀ Venus</button>
+        <button class="planet-btn" onclick="focusPlanet('earth')">🜨 Earth</button>
+        <button class="planet-btn" onclick="focusPlanet('mars')">♂ Mars</button>
+        <button class="planet-btn" onclick="focusPlanet('jupiter')">♃ Jupiter</button>
+        <button class="planet-btn" onclick="focusPlanet('saturn')">♄ Saturn</button>
+        <button class="planet-btn" onclick="focusPlanet('uranus')">⛢ Uranus</button>
+      </div>
+    </div>
+
+    <div id="instructions">
+      <h2>Welcome Explorer!</h2>
+      <p>Embark on an immersive journey through our solar system. Navigate freely in 3D space, click on planets to learn fascinating facts, and experience the cosmic dance of celestial bodies.</p>
+      <p><strong>Use WASD keys to fly</strong> and <strong>mouse to look around</strong>.</p>
+      <button id="start-btn" onclick="startExperience()">Begin Journey</button>
+    </div>
+  </div>
+
+  <a-scene>
+    <a-assets>
+      <img id="space" src="https://cdn.glitch.global/d7d08a4f-2937-4a74-93c3-a8e2d03f4eaf/space.jpg" crossorigin="anonymous" alt="space">
+    </a-assets>
+
+    <!-- Sky -->
+    <a-sky src="#space" rotation="0 0 0"></a-sky>
+
+    <!-- Camera -->
+    <a-entity id="camera-rig" position="0 1.6 25">
+      <a-camera wasd-controls look-controls></a-camera>
+    </a-entity>
+
+    <!-- Lighting -->
+    <a-entity light="type: ambient; color: #445; intensity: 0.3"></a-entity>
+    <a-entity light="type: point; intensity: 1.2; distance: 100; color: #fff" position="0 0 0"></a-entity>
+
+    <!-- Sun -->
+    <a-sphere 
+      id="sun"
+      position="0 0 0" 
+      radius="3" 
+      color="#FDB813"
+      material="emissive: #ff6600; emissiveIntensity: 0.8"
+      animation="property: rotation; to: 0 360 0; loop: true; dur: 30000; easing: linear"
+      class="clickable"
+      data-name="Sun"
+      data-diameter="1,391,000 km"
+      data-distance="Center of System"
+      data-day="25 Earth days"
+      data-year="N/A">
+    </a-sphere>
+
+    <!-- Mercury -->
+    <a-sphere 
+      id="mercury"
+      position="6 0 0" 
+      radius="0.4" 
+      color="#8C7853"
+      animation="property: rotation; to: 0 360 0; loop: true; dur: 15000; easing: linear"
+      animation__orbit="property: object3D.position.x; from: 6; to: -6; loop: true; dur: 8000; dir: alternate; easing: linear"
+      class="clickable"
+      data-name="Mercury"
+      data-diameter="4,879 km"
+      data-distance="58M km from Sun"
+      data-day="59 Earth days"
+      data-year="88 Earth days">
+    </a-sphere>
+
+    <!-- Venus -->
+    <a-sphere 
+      id="venus"
+      position="9 0 3" 
+      radius="0.9" 
+      color="#FFC649"
+      animation="property: rotation; to: 0 -360 0; loop: true; dur: 30000; easing: linear"
+      animation__orbit="property: object3D.position.x; from: 9; to: -9; loop: true; dur: 12000; dir: alternate; easing: linear"
+      class="clickable"
+      data-name="Venus"
+      data-diameter="12,104 km"
+      data-distance="108M km from Sun"
+      data-day="243 Earth days"
+      data-year="225 Earth days">
+    </a-sphere>
+
+    <!-- Earth -->
+    <a-sphere 
+      id="earth"
+      position="12 0 -2" 
+      radius="1" 
+      color="#4169E1"
+      animation="property: rotation; to: 0 360 0; loop: true; dur: 10000; easing: linear"
+      animation__orbit="property: object3D.position.z; from: -2; to: 2; loop: true; dur: 15000; dir: alternate; easing: linear"
+      class="clickable"
+      data-name="Earth"
+      data-diameter="12,742 km"
+      data-distance="150M km from Sun"
+      data-day="24 hours"
+      data-year="365.25 days">
+      <a-sphere position="1.5 0 0" radius="0.2" color="#C0C0C0"></a-sphere>
+    </a-sphere>
+
+    <!-- Mars -->
+    <a-sphere 
+      id="mars"
+      position="16 0 4" 
+      radius="0.5" 
+      color="#CD5C5C"
+      animation="property: rotation; to: 0 360 0; loop: true; dur: 12000; easing: linear"
+      animation__orbit="property: object3D.position.x; from: 16; to: -16; loop: true; dur: 20000; dir: alternate; easing: linear"
+      class="clickable"
+      data-name="Mars"
+      data-diameter="6,779 km"
+      data-distance="228M km from Sun"
+      data-day="24.6 hours"
+      data-year="687 Earth days">
+    </a-sphere>
+
+    <!-- Jupiter -->
+    <a-sphere 
+      id="jupiter"
+      position="-22 0 -5" 
+      radius="2.5" 
+      color="#DAA520"
+      animation="property: rotation; to: 0 360 0; loop: true; dur: 8000; easing: linear"
+      animation__orbit="property: object3D.position.z; from: -5; to: 5; loop: true; dur: 35000; dir: alternate; easing: linear"
+      class="clickable"
+      data-name="Jupiter"
+      data-diameter="139,820 km"
+      data-distance="778M km from Sun"
+      data-day="9.9 hours"
+      data-year="12 Earth years">
+    </a-sphere>
+
+    <!-- Saturn -->
+    <a-sphere 
+      id="saturn"
+      position="30 0 -3" 
+      radius="2.2" 
+      color="#F4A460"
+      animation="property: rotation; to: 0 360 0; loop: true; dur: 9000; easing: linear"
+      animation__orbit="property: object3D.position.x; from: 30; to: -30; loop: true; dur: 50000; dir: alternate; easing: linear"
+      class="clickable"
+      data-name="Saturn"
+      data-diameter="116,460 km"
+      data-distance="1.4B km from Sun"
+      data-day="10.7 hours"
+      data-year="29 Earth years">
+      <a-torus position="0 0 0" radius="3.5" radius-tubular="0.1" color="#D2B48C" rotation="90 0 0"></a-torus>
+    </a-sphere>
+
+    <!-- Uranus -->
+    <a-sphere 
+      id="uranus"
+      position="-38 0 2" 
+      radius="1.8" 
+      color="#4FD0E7"
+      animation="property: rotation; to: 0 360 0; loop: true; dur: 14000; easing: linear"
+      animation__orbit="property: object3D.position.z; from: 2; to: -8; loop: true; dur: 65000; dir: alternate; easing: linear"
+      class="clickable"
+      data-name="Uranus"
+      data-diameter="50,724 km"
+      data-distance="2.9B km from Sun"
+      data-day="17.2 hours"
+      data-year="84 Earth years">
+    </a-sphere>
+
+    <!-- Neptune -->
+    <a-sphere 
+      id="neptune"
+      position="45 0 -6" 
+      radius="1.7" 
+      color="#4169E1"
+      animation="property: rotation; to: 0 360 0; loop: true; dur: 13000; easing: linear"
+      animation__orbit="property: object3D.position.x; from: 45; to: -45; loop: true; dur: 80000; dir: alternate; easing: linear"
+      class="clickable"
+      data-name="Neptune"
+      data-diameter="49,244 km"
+      data-distance="4.5B km from Sun"
+      data-day="16.1 hours"
+      data-year="165 Earth years">
+    </a-sphere>
+
+    <!-- Stars in background -->
+    <a-entity id="stars">
+      <a-sphere position="50 20 -30" radius="0.3" color="#FFF" material="emissive: #FFF; emissiveIntensity: 1"></a-sphere>
+      <a-sphere position="-45 15 -40" radius="0.2" color="#FFF" material="emissive: #FFF; emissiveIntensity: 1"></a-sphere>
+      <a-sphere position="30 -25 -35" radius="0.25" color="#FFF" material="emissive: #FFF; emissiveIntensity: 1"></a-sphere>
+      <a-sphere position="-35 -20 -45" radius="0.2" color="#FFF" material="emissive: #FFF; emissiveIntensity: 1"></a-sphere>
+      <a-sphere position="15 30 -50" radius="0.3" color="#FFF" material="emissive: #FFF; emissiveIntensity: 1"></a-sphere>
+    </a-entity>
+  </a-scene>
+
+  <script src="index.js"></script>
+</body>
+</html>
