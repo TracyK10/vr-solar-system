@@ -8,7 +8,7 @@
 
 **An immersive virtual reality journey through our solar system**
 
-[View Demo](#-features) · [Getting Started](#-getting-started) · [Credits](#-credits)
+[View Demo](https://vr-solar-system-sandy.vercel.app/) · [Getting Started](#-getting-started) · [Credits](#-credits)
 
 </div>
 
@@ -157,7 +157,7 @@ This enhanced version builds upon the Codédex tutorial with the following impro
 
 ## 📸 Screenshots
 
-*Coming soon! Add your own screenshots here.*
+![Screenshot](./image.png)
 
 ---
 
@@ -195,7 +195,7 @@ Ideas for future improvements:
 - **[A-Frame](https://aframe.io/)** - VR framework
 
 ### Enhanced Version
-- **Developer**: [Your Name]
+- **Developer**: Tracy Karanja
 - **Improvements**: Complete UI/UX redesign, enhanced interactions, modular code structure, and additional features
 
 ### Special Thanks
@@ -204,17 +204,11 @@ Ideas for future improvements:
 
 ---
 
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
----
-
 ## 🔗 Links
 
 - **Original Tutorial**: [Codédex - Create a VR Solar System](https://www.codedex.io/projects/create-a-vr-solar-system-with-a-frame)
 - **A-Frame Documentation**: [https://aframe.io/docs](https://aframe.io/docs)
-- **Your Portfolio**: [Add your website here]
+- **Your Portfolio**: [Porfolio](https://portfolio-website-tracy-karanja.vercel.app/)
 
 ---
 
